@@ -1,0 +1,105 @@
+/* FAFA Work — interactions (no dependencies) */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  /* nav background after scrolling */
+  var nav = $('#nav');
+  var onScroll = function () { nav && nav.classList.toggle('solid', window.scrollY > 30); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* reveal on scroll */
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    $$('.rv').forEach(function (el) { io.observe(el); });
+  } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
+
+  /* hero card fan follows the pointer */
+  var fan = $('#fan'), stage = $('#stage');
+  if (fan && stage && !reduce && window.matchMedia('(hover:hover)').matches) {
+    fan.addEventListener('pointermove', function (e) {
+      var r = fan.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      stage.style.transform = 'rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 8) + 'deg)';
+    });
+    fan.addEventListener('pointerleave', function () { stage.style.transform = ''; });
+  }
+
+  /* pipeline: light up each step in turn */
+  var nodes = $$('#rail .node');
+  if (nodes.length) {
+    var i = 0;
+    var tick = function () { nodes.forEach(function (n, k) { n.classList.toggle('on', k === i); }); i = (i + 1) % nodes.length; };
+    tick(); if (!reduce) setInterval(tick, 1400);
+    nodes.forEach(function (n, k) { n.addEventListener('mouseenter', function () { i = k; tick(); }); });
+  }
+
+  /* telegram chat: play the conversation when visible, then loop */
+  var chat = $('#chat');
+  if (chat) {
+    var msgs = $$('.msg', chat), typing = $('#typing');
+    var timers = [];
+    var play = function () {
+      timers.forEach(clearTimeout); timers = [];
+      msgs.forEach(function (m) { m.classList.remove('show'); }); typing.classList.remove('show');
+      var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
+      at(300, function () { msgs[0].classList.add('show'); });
+      at(1000, function () { typing.classList.add('show'); });
+      at(2000, function () { typing.classList.remove('show'); msgs[1].classList.add('show'); });
+      at(2600, function () { typing.classList.add('show'); });
+      at(3800, function () { typing.classList.remove('show'); msgs[2].classList.add('show'); });
+      at(4600, function () { msgs[3].classList.add('show'); });
+      at(10000, play);
+    };
+    if (reduce) msgs.forEach(function (m) { m.classList.add('show'); });
+    else if ('IntersectionObserver' in window) {
+      var started = false;
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting && !started) { started = true; play(); } }, { threshold: .4 }).observe(chat);
+    } else play();
+  }
+
+  /* wall of work: two endless rows */
+  var WORK = [
+    { src: '../assets/social-a.jpg', ar: '4/5' },
+    { src: 'https://mir-s3-cdn-cf.behance.net/projects/404/cc5893227592739.Y3JvcCwyODk5LDIyNjcsMCwyNzk.jpeg', ar: '1.28' },
+    { src: '../assets/social-b.jpg', ar: '560/792' },
+    { src: 'https://mir-s3-cdn-cf.behance.net/projects/404/11b6db234247345.Y3JvcCw4NjQsNjc1LDAsMTI0.png', ar: '1.28' },
+    { src: '../assets/social-c.jpg', ar: '1' },
+    { src: 'https://mir-s3-cdn-cf.behance.net/projects/404/40a53a227592903.Y3JvcCwxMDgwLDg0NCwwLDI1MQ.jpg', ar: '1.28' },
+    { src: '../assets/brand-showcase.jpg', ar: '1' }
+  ];
+  var WORK2 = [
+    { src: '../assets/social-d.jpg', ar: '4/5' },
+    { src: 'https://mir-s3-cdn-cf.behance.net/projects/404/7c30c1227593003.Y3JvcCwxMzI4LDEwMzksMjk1LDA.png', ar: '1.28' },
+    { src: '../assets/social-e.jpg', ar: '4/5' },
+    { src: 'https://mir-s3-cdn-cf.behance.net/projects/404/1831c0234257857.Y3JvcCwyNDE2LDE4OTAsNjgxLDA.png', ar: '1.28' },
+    { src: '../assets/social-f.jpg', ar: '4/5' },
+    { src: 'https://mir-s3-cdn-cf.behance.net/projects/404/1cd894227593209.Y3JvcCwzNjAwLDI4MTUsMCw4Mzc.jpg', ar: '1.28' },
+    { src: 'https://mir-s3-cdn-cf.behance.net/projects/404/0be581227593481.Y3JvcCwxNjQ0LDEyODUsMCw2Mzg.jpg', ar: '1.28' }
+  ];
+  var fill = function (el, list) {
+    if (!el) return;
+    var html = list.map(function (w) { return '<div class="w" style="--ar:' + w.ar + '"><img src="' + w.src + '" alt="" loading="lazy"></div>'; }).join('');
+    el.innerHTML = html + html; // doubled for a seamless loop
+  };
+  fill($('#m1'), WORK); fill($('#m2'), WORK2);
+
+  /* case-study side navigation */
+  var links = $$('.cs-nav a');
+  if (links.length && 'IntersectionObserver' in window) {
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { links.forEach(function (a) { a.classList.remove('on'); }); var a = map[e.target.id]; a && a.classList.add('on'); }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    $$('.step').forEach(function (s) { spy.observe(s); });
+  }
+
+  var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
+})();
