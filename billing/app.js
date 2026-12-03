@@ -30,6 +30,8 @@ const DEFAULT_SETTINGS = {
   address: '',
   gstin: '',
   upi: '',
+  payPhone: '+91 93448 22012',
+  signature: '',
   bankName: '', accName: '', accNo: '', ifsc: '',
   prefix: 'FAFA',
   nextSeq: 10,
@@ -167,7 +169,7 @@ function invoiceHTML(inv) {
     <div>${st === 'paid' ? '<div class="inv-stamp paid">PAID</div>' : st === 'partial' ? '<div class="inv-stamp partial">PART PAID</div>' : ''}${s.showWords ? `<div class="inv-words"><div class="inv-lbl">Amount in words</div><div class="w">${words(t.total)}</div></div>` : ''}
       ${inv.notes ? `<div class="inv-notes"><div class="inv-lbl" style="margin-bottom:4px">Notes / Terms</div>${esc(inv.notes)}</div>` : ''}</div>
     <div class="inv-tot">
-      <div><span>Subtotal</span><span>${money(t.sub)}</span></div>
+      ${t.disc || t.tax ? `<div><span>Subtotal</span><span>${money(t.sub)}</span></div>` : ''}
       ${t.disc ? `<div class="neg"><span>Discount${inv.discountType === 'pct' ? ` (${num(inv.discount)}%)` : ''}</span><span>-${money(t.disc)}</span></div>` : ''}
       ${t.tax ? `<div><span>${esc(s.taxLabel)} (${num(inv.taxPct)}%)</span><span>${money(t.tax)}</span></div>` : ''}
       <div class="gt"><span>TOTAL AMOUNT</span><span>${money(t.total)}</span></div>
@@ -177,8 +179,12 @@ function invoiceHTML(inv) {
   <div class="inv-pay" style="${showQR ? '' : 'grid-template-columns:1fr 1fr'}">
     ${showQR ? `<div class="qr"><img src="${qrDataUrl(upiLink(inv))}" alt="UPI QR"><small>SCAN &amp; PAY ${money(t.balance)}</small></div>` : ''}
     <div><div class="inv-lbl">Payment Details</div><div class="pd">
-      ${s.upi ? `<b>UPI ID:</b> ${esc(s.upi)}<br>` : ''}${s.phone ? `<b>Phone:</b> ${esc(s.phone)}` : ''}${bank}</div></div>
+      ${s.payPhone ? `<b>GPay / PhonePe:</b> ${esc(s.payPhone)}<br>` : ''}${s.upi ? `<b>UPI ID:</b> ${esc(s.upi)}<br>` : ''}${bank ? bank.replace(/^<br>/, '') + '<br>' : ''}<span class="pd-note">Please share the payment screenshot on WhatsApp.</span></div></div>
     <div class="ty"><b>${esc(s.thanks)}</b><span>${esc(s.thanksSub)}</span></div>
+  </div>
+  <div class="inv-sign">
+    <div class="q"><div class="inv-lbl">Questions?</div>WhatsApp or call ${esc(s.phone)}${s.email ? `<br>${esc(s.email)}` : ''}</div>
+    <div class="sg">${s.signature ? `<img src="${esc(s.signature)}" alt="">` : '<div class="blank"></div>'}<div class="ln"></div><b>For ${esc(s.bizName)}</b><span>Authorised Signatory</span></div>
   </div>
   <div class="inv-sp"></div>
   <div class="inv-ft"><b>${esc(s.bizName)}</b> &nbsp;|&nbsp; ${esc(s.phone)} &nbsp;|&nbsp; ${esc(s.email)}</div>
@@ -606,11 +612,13 @@ function viewSettings(v) {
   <div class="card"><h2><span class="tag">Business</span>Your details</h2>
     <div class="row" style="align-items:center;margin-bottom:12px"><div class="logo-prev" style="flex:none"><img id="logoImg" src="${esc(logoSrc())}" alt=""></div>
       <div class="btns" style="flex:1"><label class="btn btn-sm">Upload logo<input type="file" id="logoFile" accept="image/*" hidden></label>${s.logo ? '<button class="btn btn-sm btn-ghost" id="logoReset">Use default</button>' : ''}<span class="small muted" style="width:100%">Best: a white / light logo with transparent background (PNG).</span></div></div>
+    <div class="row" style="align-items:center;margin-bottom:12px"><div class="logo-prev" style="flex:none;background:#fff;border:1px solid var(--line)">${s.signature ? `<img src="${esc(s.signature)}" alt="">` : '<span class="small muted">Sign</span>'}</div>
+      <div class="btns" style="flex:1"><label class="btn btn-sm">Upload signature<input type="file" id="signFile" accept="image/*" hidden></label>${s.signature ? '<button class="btn btn-sm btn-ghost" id="signReset">Remove</button>' : ''}<span class="small muted" style="width:100%">Optional. Sign on white paper, take a photo and upload it. It appears above “Authorised Signatory”.</span></div></div>
     <div class="grid2">${sf('Business name', 'bizName')}${sf('Tagline', 'tagline')}${sf('Your name', 'owner')}${sf('Phone', 'phone', 'tel')}${sf('Email', 'email', 'email')}${sf('GSTIN (leave blank if none)', 'gstin')}</div>
     <div style="margin-top:10px">${sf('Business address (optional)', 'address', 'textarea', 'rows="2"')}</div>
   </div>
   <div class="card"><h2><span class="tag">Payments</span>How clients pay you</h2>
-    <div class="grid2">${sf('UPI ID', 'upi')}${sf('Bank name (optional)', 'bankName')}${sf('Account holder (optional)', 'accName')}${sf('Account number (optional)', 'accNo')}${sf('IFSC (optional)', 'ifsc')}</div>
+    <div class="grid2">${sf('GPay / PhonePe number (shown on invoice)', 'payPhone', 'tel')}${sf('UPI ID (optional)', 'upi')}${sf('Bank name (optional)', 'bankName')}${sf('Account holder (optional)', 'accName')}${sf('Account number (optional)', 'accNo')}${sf('IFSC (optional)', 'ifsc')}</div>
     <label class="chk"><input type="checkbox" data-s="showQR" ${s.showQR ? 'checked' : ''}> Show “Scan &amp; Pay” UPI QR code on invoices</label>
   </div>
   <div class="card"><h2><span class="tag">Invoice</span>Numbering &amp; defaults</h2>
@@ -649,6 +657,17 @@ function viewSettings(v) {
       s.logo = c.toDataURL('image/png'); save(); route(); toast('Logo updated');
     }; img.src = URL.createObjectURL(f);
   };
+  $('#signFile').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image(); img.onload = () => {
+      const k = Math.min(1, 500 / img.width); const c = document.createElement('canvas');
+      c.width = img.width * k; c.height = img.height * k; const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
+      const d = g.getImageData(0, 0, c.width, c.height), p = d.data; // keep only the ink, drop the paper
+      for (let i = 0; i < p.length; i += 4) { const l = (p[i] + p[i + 1] + p[i + 2]) / 3; p[i + 3] = Math.max(0, Math.min(255, (200 - l) * 2.5)); p[i] = p[i + 1] = p[i + 2] = 20; }
+      g.putImageData(d, 0, 0); s.signature = c.toDataURL('image/png'); save(); route(); toast('Signature added');
+    }; img.src = URL.createObjectURL(f);
+  };
+  $('#signReset') && ($('#signReset').onclick = () => { s.signature = ''; save(); route(); });
   $('#logoReset') && ($('#logoReset').onclick = () => { s.logo = ''; save(); route(); });
 
   const drawSvcs = () => {
