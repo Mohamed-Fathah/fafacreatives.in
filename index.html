@@ -1647,6 +1647,8 @@
       nav.fixed.nav-hide{translate:0 -170%;opacity:0}
       @media (min-width:768px){nav.fixed.nav-solid{background-color:rgba(5,5,5,.92)!important}}
       @media (prefers-reduced-motion:reduce){nav.fixed{transition:none!important}}
+      /* keep the hero headline clear of the floating menu on computer screens */
+      @media (min-width:1024px){main.relative.z-10{padding-top:150px;padding-bottom:48px}}
     </style>
     <script>
     (function(){
