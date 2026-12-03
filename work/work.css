@@ -42,9 +42,13 @@ section{position:relative}
 .btn-wa{background:#25D366;color:#03210e}
 .btn-wa:hover{background:#3ee07c;transform:translateY(-2px)}
 
-/* placeholder marker (removed when real content arrives) */
-.ph{position:relative;outline:1px dashed rgba(255,184,107,.55);outline-offset:4px}
-.ph::after{content:"PLACEHOLDER";position:absolute;top:-10px;right:8px;background:var(--warm);color:#2a1600;font:700 9px/1 var(--mono);letter-spacing:.12em;padding:4px 6px;border-radius:4px;z-index:5}
+/* slots waiting for real files: a calm "coming soon" state */
+.soon{display:inline-flex;align-items:center;gap:7px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sky);border:1px solid rgba(56,189,248,.3);background:rgba(56,189,248,.06);padding:6px 9px;border-radius:999px}
+.soon::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sky);box-shadow:0 0 10px var(--sky);animation:soonp 1.8s ease-in-out infinite}
+@keyframes soonp{50%{opacity:.35}}
+.slot{display:grid;place-items:center;align-content:center;gap:12px;text-align:center;color:var(--dim)}
+.wip-note{margin:70px auto 0;max-width:560px;text-align:center;font:400 12px/1.7 var(--mono);color:var(--dim);letter-spacing:.04em}
+.wip-note b{color:var(--sky);font-weight:500}
 
 /* ---------- NAV ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
