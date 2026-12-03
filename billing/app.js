@@ -29,7 +29,7 @@ const DEFAULT_SETTINGS = {
   email: 'fafacreatives.in@gmail.com',
   address: '',
   gstin: '',
-  upi: 'mmohammedfathah@okicici',
+  upi: '',
   bankName: '', accName: '', accNo: '', ifsc: '',
   prefix: 'FAFA',
   nextSeq: 10,
