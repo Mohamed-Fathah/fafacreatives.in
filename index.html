@@ -1198,7 +1198,7 @@
                 <h2 class="text-3xl md:text-5xl font-serif font-medium text-white">
                     Pick a package, <span class="text-white/50 italic">launch faster.</span>
                 </h2>
-                <p class="text-white/50 font-light max-w-xl leading-relaxed">All packages are delivered in 5–10 working days. Revisions included. Payment secured via Razorpay.</p>
+                <p class="text-white/50 font-light max-w-xl leading-relaxed">All packages are delivered in 5–10 working days. Revisions included. Pay easily by UPI or book on WhatsApp.</p>
             </div>
 
             <!-- Pricing Cards -->
@@ -1281,199 +1281,181 @@
             <!-- Custom Project CTA -->
             <div class="text-center" data-aos="fade-up">
                 <p class="text-white/40 text-sm mb-4">Need something custom? <a href="mailto:fafacreatives.in@gmail.com" class="text-brand-sky hover:underline">Let's talk about your project →</a></p>
-                <p class="text-white/20 text-xs font-mono">Secure payments powered by Razorpay &bull; UPI, Cards, Net Banking accepted &bull; 100% safe checkout</p>
+                <p class="text-white/20 text-xs font-mono">Pay by UPI &bull; GPay, PhonePe, Paytm &amp; BHIM accepted &bull; Or book first on WhatsApp</p>
             </div>
         </div>
     </section>
 
-    <!-- Payment Modal -->
-    <div id="payment-modal" class="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-4">
+    <!-- Booking & Payment Modal (UPI + WhatsApp) -->
+    <style>
+      .fp-sec{border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;margin-top:14px;background:rgba(255,255,255,.02)}
+      .fp-lbl{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#38BDF8;margin-bottom:10px;display:block}
+      .fp-qr{display:flex;gap:14px;align-items:center}
+      .fp-qr .box{background:#fff;border-radius:12px;padding:6px;flex:none;width:132px;height:132px;display:grid;place-items:center}
+      .fp-qr img{width:120px;height:120px;image-rendering:pixelated;display:block}
+      .fp-qr .txt{font-size:13px;color:rgba(255,255,255,.6);line-height:1.5;min-width:0}
+      .fp-qr .amt{font-size:22px;font-weight:700;color:#fff}
+      .fp-id{display:flex;align-items:center;gap:8px;margin-top:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 8px 8px 12px}
+      .fp-id code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-family:"JetBrains Mono",monospace;font-size:12.5px}
+      .fp-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:all .25s;border:1px solid transparent;text-decoration:none}
+      .fp-btn.wa{background:#25D366;color:#04210f}.fp-btn.wa:hover{background:#3be07a}
+      .fp-btn.sky{background:#38BDF8;color:#000}.fp-btn.sky:hover{background:#fff}
+      .fp-btn.ghost{background:transparent;border-color:rgba(56,189,248,.35);color:#38BDF8}.fp-btn.ghost:hover{background:rgba(56,189,248,.08)}
+      .fp-sm{padding:7px 12px;font-size:12px;width:auto;flex:none}
+      .fp-or{text-align:center;color:rgba(255,255,255,.3);font-size:11px;font-family:"JetBrains Mono",monospace;letter-spacing:.2em;margin:14px 0 0}
+      .fp-steps{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.7}
+      .fp-steps b{color:rgba(255,255,255,.85);font-weight:600}
+      .fp-mobile-only{display:none}
+      body.fp-open a[aria-label="Chat on WhatsApp"]{display:none!important}
+      @media (hover:none) and (pointer:coarse){.fp-mobile-only{display:flex}}
+    </style>
+    <div id="payment-modal" class="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="bg-[#0F110E] border border-white/10 rounded-[24px] p-6 sm:p-8 max-w-md w-full shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <h3 class="text-white font-semibold text-lg" id="modal-title">Complete Your Order</h3>
-                    <p class="text-white/50 text-sm mt-1" id="modal-subtitle">Secure checkout via Razorpay</p>
+                    <h3 class="text-white font-semibold text-lg" id="modal-title">Book a package</h3>
+                    <p class="text-white/50 text-sm mt-1" id="modal-subtitle">Pay by UPI or book on WhatsApp</p>
                 </div>
-                <button onclick="closePaymentModal()" class="text-white/40 hover:text-white transition-colors text-2xl leading-none">&times;</button>
+                <button onclick="closePaymentModal()" aria-label="Close" class="text-white/40 hover:text-white transition-colors text-2xl leading-none">&times;</button>
             </div>
-            <!-- Form State -->
+
+            <!-- Step 1: details -->
             <div id="pay-form">
                 <div class="space-y-4 mb-6">
                     <div>
-                        <label class="text-white/60 text-xs font-mono uppercase tracking-wider mb-2 block">Full Name *</label>
-                        <input id="pay-name" type="text" placeholder="Mohamed Fathah" autocomplete="name"
+                        <label for="pay-name" class="text-white/60 text-xs font-mono uppercase tracking-wider mb-2 block">Your Name *</label>
+                        <input id="pay-name" type="text" placeholder="Your name or brand" autocomplete="name"
                             class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-brand-sky/50 transition-colors">
                     </div>
                     <div>
-                        <label class="text-white/60 text-xs font-mono uppercase tracking-wider mb-2 block">Email Address *</label>
-                        <input id="pay-email" type="email" placeholder="you@yourbrand.com" autocomplete="email"
-                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-brand-sky/50 transition-colors">
-                    </div>
-                    <div>
-                        <label class="text-white/60 text-xs font-mono uppercase tracking-wider mb-2 block">Phone Number *</label>
+                        <label for="pay-phone" class="text-white/60 text-xs font-mono uppercase tracking-wider mb-2 block">WhatsApp Number *</label>
                         <input id="pay-phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"
                             class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-brand-sky/50 transition-colors">
                     </div>
                     <div>
-                        <label class="text-white/60 text-xs font-mono uppercase tracking-wider mb-2 block">Project Brief (Optional)</label>
+                        <label for="pay-brief" class="text-white/60 text-xs font-mono uppercase tracking-wider mb-2 block">Project Brief (Optional)</label>
                         <textarea id="pay-brief" rows="2" placeholder="Tell me what you need..."
                             class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-brand-sky/50 transition-colors resize-none"></textarea>
                     </div>
                 </div>
                 <div id="pay-error" class="hidden text-red-400 text-sm mb-4 p-3 bg-red-400/10 rounded-xl border border-red-400/20"></div>
-                <button id="pay-btn" onclick="processPayment()"
-                    class="w-full py-4 rounded-full bg-brand-sky text-black font-semibold text-sm hover:bg-white transition-all duration-300 flex items-center justify-center gap-2">
-                    <span id="pay-btn-text">Pay Securely via Razorpay</span>
-                    <span class="iconify" data-icon="solar:lock-keyhole-minimalistic-bold"></span>
+                <button class="fp-btn wa" onclick="bookOnWhatsApp()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Book on WhatsApp
                 </button>
-                <p class="text-white/25 text-xs text-center mt-4">By paying, you agree to our project terms. Refunds available within 24hrs if work hasn't started.</p>
+                <p class="fp-or">— OR PAY NOW BY UPI —</p>
+                <button class="fp-btn ghost" style="margin-top:14px" onclick="showUpiPay()">Pay now by UPI</button>
+                <p class="text-white/25 text-xs text-center mt-4">Not sure yet? Book on WhatsApp first — we'll confirm the details before you pay. Refunds available within 24hrs if work hasn't started.</p>
             </div>
 
-            <!-- Success State -->
-            <div id="pay-success" class="hidden text-center py-4">
-                <div class="w-16 h-16 rounded-full bg-brand-sky/10 border border-brand-sky/30 flex items-center justify-center mx-auto mb-5">
-                    <span class="text-brand-sky text-3xl">✓</span>
+            <!-- Step 2: UPI -->
+            <div id="pay-upi" class="hidden">
+                <div class="fp-sec" style="margin-top:0">
+                    <span class="fp-lbl">Scan &amp; pay with any UPI app</span>
+                    <div class="fp-qr">
+                        <div class="box"><img id="pay-qr" alt="UPI QR code"></div>
+                        <div class="txt"><div class="amt" id="pay-amt"></div>FAFA CREATIVES<br>GPay · PhonePe · Paytm · BHIM</div>
+                    </div>
+                    <div class="fp-id"><code id="pay-upi-id"></code><button class="fp-btn ghost fp-sm" onclick="copyUpi(this)">Copy</button></div>
+                    <a id="pay-upi-app" class="fp-btn sky fp-mobile-only" style="margin-top:12px" href="#">Open UPI app to pay</a>
                 </div>
-                <h3 class="text-white font-semibold text-lg mb-2">Payment Successful!</h3>
-                <p class="text-white/50 text-sm mb-1">I'll reach out within 2 hours to get started.</p>
-                <p class="text-white/30 text-xs font-mono mb-6">Payment ID: <span id="pay-success-pid" class="text-brand-sky/70"></span></p>
-                <a id="pay-wa-link" href="#" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] text-sm font-medium hover:bg-[#25D366]/20 transition-all mb-3">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    Notify me on WhatsApp
-                </a>
-                <br>
-                <button onclick="closePaymentModal()" class="text-white/30 text-xs hover:text-white/60 transition-colors mt-1">Close</button>
+                <div class="fp-sec">
+                    <span class="fp-lbl">After paying</span>
+                    <ul class="fp-steps"><li>Send me your <b>payment screenshot</b> on WhatsApp — I'll confirm and get started within 2 hours.</li></ul>
+                    <button class="fp-btn wa" style="margin-top:12px" onclick="sendPaidOnWhatsApp()">I've paid — send screenshot on WhatsApp</button>
+                </div>
+                <button onclick="backToForm()" class="text-white/40 text-xs hover:text-white/70 transition-colors mt-4 block mx-auto">← Back</button>
             </div>
         </div>
     </div>
 
-    <!-- Razorpay SDK (loaded only when needed) -->
+    <!-- Booking & UPI payment -->
     <script>
-    // ─── REPLACE THIS with your Key ID from dashboard.razorpay.com → Settings → API Keys ───
-    var RAZORPAY_KEY = 'YOUR_RAZORPAY_KEY_ID';
-    // ────────────────────────────────────────────────────────────────────────────────────────
+    var UPI_ID = 'mmohammedfathah@okicici';
+    var UPI_NAME = 'FAFA CREATIVES';
+    var WA_NUMBER = '919344822012';
 
-    var _payAmount = 0;
+    var _payAmount = 0;     // in paise
     var _payPackage = '';
-    var _payName = '';
-    var _payEmail = '';
-    var _payPhone = '';
+
+    function _rupees(p){ return '\u20B9' + (p/100).toLocaleString('en-IN'); }
+    function _el(id){ return document.getElementById(id); }
 
     function initiatePayment(packageName, amountPaisa) {
         _payAmount = amountPaisa;
         _payPackage = packageName;
-        document.getElementById('modal-title').textContent = packageName;
-        document.getElementById('modal-subtitle').textContent = '₹' + (amountPaisa/100).toLocaleString('en-IN') + ' — Secure checkout via Razorpay';
-        document.getElementById('pay-error').classList.add('hidden');
-        document.getElementById('pay-form').classList.remove('hidden');
-        document.getElementById('pay-success').classList.add('hidden');
-        document.getElementById('payment-modal').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        // Lazy-load Razorpay SDK
-        if(!window.Razorpay) {
+        _el('modal-title').textContent = packageName;
+        _el('modal-subtitle').textContent = _rupees(amountPaisa) + ' \u2014 pay by UPI or book on WhatsApp';
+        _el('pay-error').classList.add('hidden');
+        _el('pay-form').classList.remove('hidden');
+        _el('pay-upi').classList.add('hidden');
+        _el('payment-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden'; document.body.classList.add('fp-open');
+        if (!window.qrcode) {  // QR generator (same library the billing app uses)
             var s = document.createElement('script');
-            s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+            s.src = './billing/vendor/qrcode.min.js';
             document.head.appendChild(s);
         }
     }
 
     function closePaymentModal() {
-        document.getElementById('payment-modal').classList.add('hidden');
-        document.body.style.overflow = '';
-        // Reset form
-        ['pay-name','pay-email','pay-phone','pay-brief'].forEach(function(id){
-            document.getElementById(id).value = '';
-        });
+        _el('payment-modal').classList.add('hidden');
+        document.body.style.overflow = ''; document.body.classList.remove('fp-open');
+        ['pay-name','pay-phone','pay-brief'].forEach(function(id){ _el(id).value = ''; });
     }
 
-    function processPayment() {
-        _payName  = document.getElementById('pay-name').value.trim();
-        _payEmail = document.getElementById('pay-email').value.trim();
-        _payPhone = document.getElementById('pay-phone').value.trim();
-        var brief = document.getElementById('pay-brief').value.trim();
-        var errEl = document.getElementById('pay-error');
-
-        if(!_payName || !_payEmail || !_payPhone) {
-            errEl.textContent = 'Please fill in your name, email, and phone number.';
-            errEl.classList.remove('hidden'); return;
-        }
-        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(_payEmail)) {
-            errEl.textContent = 'Please enter a valid email address.';
-            errEl.classList.remove('hidden'); return;
-        }
-        if(!/^[\+]?[\d\s\-]{7,15}$/.test(_payPhone)) {
-            errEl.textContent = 'Please enter a valid phone number.';
-            errEl.classList.remove('hidden'); return;
-        }
-        errEl.classList.add('hidden');
-
-        var btn = document.getElementById('pay-btn');
-        var btnText = document.getElementById('pay-btn-text');
-        btn.disabled = true;
-        btnText.textContent = 'Opening checkout...';
-
-        var options = {
-            key: RAZORPAY_KEY,
-            amount: _payAmount,
-            currency: 'INR',
-            name: 'FAFA CREATIVES',
-            description: _payPackage,
-            image: 'https://fafacreatives.in/apple-touch-icon.png',
-            handler: function(response) {
-                showPaymentSuccess(response.razorpay_payment_id, brief);
-            },
-            prefill: { name: _payName, email: _payEmail, contact: _payPhone },
-            notes: { package: _payPackage, brief: brief },
-            theme: { color: '#38BDF8' },
-            modal: {
-                ondismiss: function() {
-                    btn.disabled = false;
-                    btnText.textContent = 'Pay Securely via Razorpay';
-                }
-            }
-        };
-
-        try {
-            var rzp = new Razorpay(options);
-            rzp.on('payment.failed', function(response){
-                errEl.textContent = 'Payment failed: ' + (response.error.description || 'Please try again.');
-                errEl.classList.remove('hidden');
-                btn.disabled = false;
-                btnText.textContent = 'Pay Securely via Razorpay';
-            });
-            rzp.open();
-        } catch(e) {
-            errEl.textContent = 'Could not load payment gateway. Please try again or contact us directly.';
-            errEl.classList.remove('hidden');
-            btn.disabled = false;
-            btnText.textContent = 'Pay Securely via Razorpay';
-        }
+    function _details(requirePhone) {
+        var name = _el('pay-name').value.trim(), phone = _el('pay-phone').value.trim(), brief = _el('pay-brief').value.trim();
+        var err = _el('pay-error');
+        if (!name || (requirePhone && !phone)) { err.textContent = 'Please enter your name and WhatsApp number.'; err.classList.remove('hidden'); return null; }
+        if (phone && !/^[\+]?[\d\s\-]{7,15}$/.test(phone)) { err.textContent = 'Please enter a valid phone number.'; err.classList.remove('hidden'); return null; }
+        err.classList.add('hidden');
+        return { name: name, phone: phone, brief: brief };
     }
 
-    function showPaymentSuccess(paymentId, brief) {
-        document.getElementById('pay-form').classList.add('hidden');
-        var s = document.getElementById('pay-success');
-        s.classList.remove('hidden');
+    function _openWa(msg) { window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); }
 
-        // Build WhatsApp message for you (the seller) to receive
-        var waMsg = '🎉 New Order Received!\n\nPackage: ' + _payPackage +
-            '\nAmount: ₹' + (_payAmount/100).toLocaleString('en-IN') +
-            '\nPayment ID: ' + paymentId +
-            '\n\nClient Details:\nName: ' + _payName +
-            '\nEmail: ' + _payEmail +
-            '\nPhone: ' + _payPhone +
-            (brief ? '\nBrief: ' + brief : '');
-
-        document.getElementById('pay-success-pid').textContent = paymentId;
-        document.getElementById('pay-wa-link').href =
-            'https://wa.me/919344822012?text=' + encodeURIComponent(waMsg);
+    function bookOnWhatsApp() {
+        var d = _details(true); if (!d) return;
+        _openWa('Hi Fathah, I would like to book the *' + _payPackage + '* (' + _rupees(_payAmount) + ').\n\nName: ' + d.name +
+            '\nWhatsApp: ' + d.phone + (d.brief ? '\nBrief: ' + d.brief : ''));
     }
 
-    // Close modal on backdrop click
-    document.getElementById('payment-modal').addEventListener('click', function(e){
-        if(e.target === this) closePaymentModal();
-    });
+    function _upiLink() {
+        return 'upi://pay?pa=' + encodeURIComponent(UPI_ID) + '&pn=' + encodeURIComponent(UPI_NAME) +
+            '&am=' + (_payAmount/100).toFixed(2) + '&cu=INR&tn=' + encodeURIComponent(_payPackage);
+    }
+
+    function showUpiPay() {
+        var d = _details(true); if (!d) return;
+        _el('pay-form').classList.add('hidden');
+        _el('pay-upi').classList.remove('hidden');
+        _el('pay-amt').textContent = _rupees(_payAmount);
+        _el('pay-upi-id').textContent = UPI_ID;
+        _el('pay-upi-app').href = _upiLink();
+        (function drawQr(tries){
+            if (window.qrcode) { var q = qrcode(0, 'M'); q.addData(_upiLink()); q.make(); _el('pay-qr').src = q.createDataURL(5, 1); }
+            else if (tries < 40) setTimeout(function(){ drawQr(tries + 1); }, 100);
+        })(0);
+    }
+
+    function backToForm() { _el('pay-upi').classList.add('hidden'); _el('pay-form').classList.remove('hidden'); }
+
+    function copyUpi(btn) {
+        var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1800); };
+        if (navigator.clipboard) navigator.clipboard.writeText(UPI_ID).then(done, function(){});
+        else { var t = document.createElement('textarea'); t.value = UPI_ID; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+    }
+
+    function sendPaidOnWhatsApp() {
+        var d = _details(true) || { name: '', phone: '', brief: '' };
+        _openWa('Hi Fathah, I have paid ' + _rupees(_payAmount) + ' by UPI for the *' + _payPackage + '*. Sending the payment screenshot here.\n\nName: ' + d.name +
+            '\nWhatsApp: ' + d.phone + (d.brief ? '\nBrief: ' + d.brief : ''));
+    }
+
+    // Close modal on backdrop click or Esc
+    _el('payment-modal').addEventListener('click', function(e){ if (e.target === this) closePaymentModal(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !_el('payment-modal').classList.contains('hidden')) closePaymentModal(); });
     </script>
 
 
