@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quran Poster Bot — Case Study | FAFA CREATIVES</title>
+<meta name="description" content="A Telegram bot built by Mohamed Fathah: send a Quran verse number, get a finished 1080×1350 Tamil poster with a matching AI background, verse-matched colours and precise Tamil typography.">
+<link rel="canonical" href="https://fafacreatives.in/work/poster-bot/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Quran Poster Bot — send 88:11, get a poster | FAFA CREATIVES">
+<meta property="og:description" content="Verse in. On-brand Tamil poster out — in seconds, on Telegram.">
+<meta property="og:image" content="https://fafacreatives.in/work/media/bot/88_11.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050505">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../work.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="../" class="brand"><img src="../../fafa-logo-white.png" alt=""><span>FAFA CREATIVES<small>CASE STUDY</small></span></a>
+    <ul><li><a href="../">All work</a></li><li><a href="../#films">Films</a></li><li><a href="../ai-animation/">AI cartoon</a></li></ul>
+    <a class="btn btn-sky" href="https://wa.me/919344822012?text=Hi%20Fathah%2C%20I%20saw%20your%20poster%20bot%20and%20want%20one%20for%20my%20brand." target="_blank" rel="noopener">Build me one</a>
+  </div>
+</header>
+
+<section class="cs-hero">
+  <div class="wrap">
+    <a class="back" href="../">← All work</a>
+    <span class="eyebrow">Case study 02 · Automation</span>
+    <h1 class="h1">Send <em>88:11.</em> Get a poster.</h1>
+    <p class="lead">A Telegram bot I built for Jamaat-e-Islami Hind Tamil Nadu &amp; Puducherry. Type a Quran verse number — it returns a finished, on-brand 1080 × 1350 Instagram poster with the Tamil verse, a matching background and colours picked from the image.</p>
+    <div class="cs-meta">
+      <div><span class="mono">For</span><b>JIH Tamil Nadu &amp; Puducherry</b></div>
+      <div><span class="mono">Input</span><b>Surah:Ayah, e.g. 88:11</b></div>
+      <div><span class="mono">Output</span><b>1080 × 1350 poster</b></div>
+      <div><span class="mono">Cost to run</span><b>Free tools only</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cs-layout">
+    <nav class="cs-nav" aria-label="Steps">
+      <a href="#s1" class="on"><span>01</span>The output</a>
+      <a href="#s2"><span>02</span>The pipeline</a>
+      <a href="#s3"><span>03</span>The frame</a>
+      <a href="#s4"><span>04</span>Halal guardrails</a>
+      <a href="#s5"><span>05</span>Typography</a>
+      <a href="#s6"><span>06</span>Chat commands</a>
+    </nav>
+
+    <div>
+      <article class="step rv" id="s1">
+        <div class="step-h"><span class="n">01</span><span class="mono" style="color:var(--dim)">The output</span></div>
+        <h2>Twelve verses. Twelve posters. Zero manual design.</h2>
+        <p>Every one of these was made by the bot from a single message. Different scene, different colours, different layout — same brand every time.</p>
+        <div class="bot-grid">
+          <img src="../media/bot/88_11.jpg" alt="Poster for 88:11" loading="lazy">
+          <img src="../media/bot/2_255.jpg" alt="Poster for 2:255" loading="lazy">
+          <img src="../media/bot/3_139.jpg" alt="Poster for 3:139" loading="lazy">
+          <img src="../media/bot/18_11.jpg" alt="Poster for 18:11" loading="lazy">
+          <img src="../media/bot/55_13.jpg" alt="Poster for 55:13" loading="lazy">
+          <img src="../media/bot/94_5.jpg" alt="Poster for 94:5" loading="lazy">
+          <img src="../media/bot/103_1.jpg" alt="Poster for 103:1" loading="lazy">
+          <img src="../media/bot/12_3.jpg" alt="Poster for 12:3" loading="lazy">
+          <img src="../media/bot/24_35.jpg" alt="Poster for 24:35" loading="lazy">
+          <img src="../media/bot/2_286.jpg" alt="Poster for 2:286" loading="lazy">
+          <img src="../media/bot/30_22.jpg" alt="Poster for 30:22" loading="lazy">
+          <img src="../media/bot/67_3.jpg" alt="Poster for 67:3" loading="lazy">
+        </div>
+      </article>
+
+      <article class="step rv" id="s2">
+        <div class="step-h"><span class="n">02</span><span class="mono" style="color:var(--dim)">The pipeline</span></div>
+        <h2>Reference in, poster out — six steps in seconds.</h2>
+        <p>The whole design decision chain that a designer makes by hand, written down once and run by the bot every time.</p>
+        <div class="flowline">
+          <div><b>Read the verse</b><span>Surah:Ayah parsed; 114-surah table with correct Tamil names.</span></div>
+          <div><b>Fetch the Tamil text</b><span>From two free sources, so one going down doesn't stop it.</span></div>
+          <div><b>Pick a scene</b><span>A Tamil keyword classifier chooses one of 24 scene families — night, sea, mountain, garden…</span></div>
+          <div><b>Generate the image</b><span>FLUX on free providers, with a stock-photo fallback. Cached, so repeats are instant.</span></div>
+          <div><b>Match the colours</b><span>Dominant colour → harmonised gradient and text colour, with a contrast check.</span></div>
+          <div><b>Render</b><span>Embedded Tamil fonts, fit-to-box sizing, one of 6 layouts, placed on the brand frame.</span></div>
+        </div>
+      </article>
+
+      <article class="step rv" id="s3">
+        <div class="step-h"><span class="n">03</span><span class="mono" style="color:var(--dim)">The frame</span></div>
+        <h2>One master frame keeps every poster on brand.</h2>
+        <p>The logo, header and footer live in a single master frame. The bot only paints inside the blank band in the middle — so whatever the scene, the brand never moves.</p>
+        <div class="two">
+          <div class="panel" style="padding:14px;background:#fff"><img src="../media/bot/frame.png" alt="The master frame with logo, header and footer" style="width:100%;border-radius:10px"></div>
+          <div class="panel" style="padding:14px"><img src="../media/bot/94_5.jpg" alt="A finished poster on the frame" style="width:100%;border-radius:10px"></div>
+        </div>
+      </article>
+
+      <article class="step rv" id="s4">
+        <div class="step-h"><span class="n">04</span><span class="mono" style="color:var(--dim)">Halal guardrails</span></div>
+        <h2>Rules built into the prompt, not left to luck.</h2>
+        <p>Backgrounds are only built from an allow-list of creation and architecture scenes. Every prompt ends with the same guard line. Calligraphy is never requested, because image models write gibberish Arabic.</p>
+        <div class="code"><span class="c">// appended to every background prompt</span>
+<span class="s">no people, no faces, no animals, no statues,
+no text, no calligraphy</span></div>
+      </article>
+
+      <article class="step rv" id="s5">
+        <div class="step-h"><span class="n">05</span><span class="mono" style="color:var(--dim)">Typography</span></div>
+        <h2>Tamil text that always fits — and always reads.</h2>
+        <p>Short verses get big hero type; long verses get a calmer, denser layout. The font size is fitted to the box, the text colour is checked against the actual pixels behind it, and if the contrast fails the bot re-renders with a stronger panel.</p>
+        <ul class="checks">
+          <li>Anek Tamil + Noto Sans Tamil, embedded — no network needed</li>
+          <li>Five size classes, from hero to dense</li>
+          <li>Six layouts: glass, hero, center, bottom, frame, rule</li>
+          <li>Pixel contrast check with automatic retry</li>
+        </ul>
+      </article>
+
+      <article class="step rv" id="s6">
+        <div class="step-h"><span class="n">06</span><span class="mono" style="color:var(--dim)">Chat commands</span></div>
+        <h2>Simple enough for anyone on the team.</h2>
+        <p>No design software. No waiting for a designer. Anyone who can send a Telegram message can make a poster — and steer it.</p>
+        <div class="panel">
+          <div class="cmdlist">
+            <code>88:11</code><span>Normal poster</span>
+            <code>88:11 retry</code><span>New background and layout for the same verse</span>
+            <code>88:11 dark</code><span>Force light text on a dark look (or <b>light</b>)</span>
+            <code>88:11 glass</code><span>Pick a layout: glass, hero, center, bottom, frame, rule</span>
+            <code>88:11 theme=night</code><span>Force a scene family — <b>/themes</b> lists all 24</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="next">
+    <span class="mono" style="color:var(--dim)">Next case study</span>
+    <a class="big" href="../ai-animation/">The AI cartoon workflow <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> FAFA CREATIVES · Mohamed Fathah</span>
+    <nav><a href="../">All work</a><a href="https://www.instagram.com/fathah_creates/" target="_blank" rel="noopener">@fathah_creates</a><a href="https://wa.me/919344822012" target="_blank" rel="noopener">WhatsApp</a></nav>
+  </div>
+</footer>
+<script src="../work.js"></script>
+</body>
+</html>

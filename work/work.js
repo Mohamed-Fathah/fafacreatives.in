@@ -63,7 +63,13 @@
   }
 
   /* wall of work: two endless rows */
+  var B = '/work/';
   var WORK = [
+    { src: B + 'media/posters/solidarity.jpg', ar: '4/5' },
+    { src: B + 'media/flow/good_dog.jpg', ar: '9/16' },
+    { src: B + 'media/film-her-a.jpg', ar: '16/9' },
+    { src: B + 'media/aalee/2.jpg', ar: '4/5' },
+    { src: B + 'media/film-quran.jpg', ar: '16/9' },
     { src: '../assets/social-a.jpg', ar: '4/5' },
     { src: 'https://mir-s3-cdn-cf.behance.net/projects/404/cc5893227592739.Y3JvcCwyODk5LDIyNjcsMCwyNzk.jpeg', ar: '1.28' },
     { src: '../assets/social-b.jpg', ar: '560/792' },
@@ -73,6 +79,12 @@
     { src: '../assets/brand-showcase.jpg', ar: '1' }
   ];
   var WORK2 = [
+    { src: B + 'media/posters/jih-e.jpg', ar: '4/5' },
+    { src: B + 'media/film-her.jpg', ar: '16/9' },
+    { src: B + 'media/aalee/4.jpg', ar: '1' },
+    { src: B + 'media/logo-trust.jpg', ar: '5/4' },
+    { src: B + 'media/logo-aalee.jpg', ar: '9/10' },
+    { src: B + 'media/film-logo.jpg', ar: '16/9' },
     { src: '../assets/social-d.jpg', ar: '4/5' },
     { src: 'https://mir-s3-cdn-cf.behance.net/projects/404/7c30c1227593003.Y3JvcCwxMzI4LDEwMzksMjk1LDA.png', ar: '1.28' },
     { src: '../assets/social-e.jpg', ar: '4/5' },
@@ -100,6 +112,45 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     $$('.step').forEach(function (s) { spy.observe(s); });
   }
+
+  /* films: preview on hover (or when in view on phones), full player with sound on tap */
+  var lb = $('#lb'), lbV = $('#lbV'), lbT = $('#lbT');
+  var closeLb = function () {
+    if (!lb) return;
+    lb.classList.remove('on'); lbV.pause(); lbV.removeAttribute('src'); lbV.load(); document.body.style.overflow = '';
+  };
+  $$('.film').forEach(function (f) {
+    var v = $('video', f);
+    f.addEventListener('click', function () {
+      if (!lb) return;
+      lbT.textContent = f.getAttribute('data-title') || '';
+      lbV.src = f.getAttribute('data-src'); lb.classList.add('on'); document.body.style.overflow = 'hidden';
+      var p = lbV.play(); if (p && p.catch) p.catch(function () {});
+    });
+    if (v && !reduce) {
+      f.addEventListener('mouseenter', function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+      f.addEventListener('mouseleave', function () { v.pause(); });
+    }
+  });
+  if (lb) {
+    $('#lbX').addEventListener('click', closeLb);
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+  }
+  if ('IntersectionObserver' in window && !reduce && !window.matchMedia('(hover:hover)').matches) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    }, { threshold: .6 });
+    $$('.film video').forEach(function (v) { vio.observe(v); });
+  }
+
+  /* logo decode: pins and list light up together */
+  var dcEls = $$('#dcArt .pin, #dcList li');
+  var setK = function (k) { dcEls.forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-k') === k); }); };
+  dcEls.forEach(function (el) {
+    el.addEventListener('mouseenter', function () { setK(el.getAttribute('data-k')); });
+    el.addEventListener('click', function () { setK(el.getAttribute('data-k')); });
+  });
 
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();
