@@ -152,5 +152,14 @@
     el.addEventListener('click', function () { setK(el.getAttribute('data-k')); });
   });
 
+  /* phone menu */
+  var mb = $('#menuBtn'), mn = $('#mnav');
+  if (mb && mn) {
+    var setM = function (open) { mn.hidden = !open; mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu'; nav && nav.classList.toggle('solid', open || window.scrollY > 30); };
+    mb.addEventListener('click', function () { setM(mn.hidden); });
+    mn.addEventListener('click', function (e) { if (e.target.closest('a')) setM(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setM(false); });
+  }
+
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();
