@@ -492,3 +492,22 @@ section{position:relative}
 .lc-body li b{color:var(--text);font-weight:500}
 @media (max-width:1100px){.logo-cards{grid-template-columns:1fr}}
 @media (max-width:600px){.lc{grid-template-columns:1fr}.lc-art{max-height:260px}}
+
+/* unified site menu */
+.nav ul.mainnav a.on{color:var(--sky)}
+.menu-btn{display:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.06);color:var(--text);font:500 13px/1 var(--sans,Inter),system-ui,sans-serif;cursor:pointer}
+.menu-btn[aria-expanded="true"]{border-color:var(--sky);color:var(--sky)}
+.mnav{display:flex;flex-direction:column;margin:0 12px 12px;padding:8px;border-radius:20px;border:1px solid var(--line);background:rgba(8,8,8,.97)}
+.mnav[hidden]{display:none}
+.mnav a{padding:14px;border-radius:14px;color:rgba(255,255,255,.85);font-size:16px;font-weight:500}
+.mnav a.on{color:var(--sky)}
+@media (max-width:900px){.menu-btn{display:inline-flex}.nav .wrap{gap:10px}.nav .brand{margin-right:auto}}
+@media (max-width:520px){.nav .btn-sky{display:none}}
+@media (min-width:901px){.mnav{display:none!important}}
+/* jump strip */
+.jump{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.jump .wrap{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.jump .wrap::-webkit-scrollbar{display:none}
+.jump .mono{color:var(--dim);margin-right:6px;white-space:nowrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.jump a{white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);font-size:13px;color:var(--mute);transition:border-color .2s,color .2s}
+.jump a:hover{border-color:var(--sky);color:var(--text)}

@@ -1,0 +1,24 @@
+# FAFA CREATIVES
+
+> AI animation, video editing and design studio based in Tamil Nadu, India, run by Mohamed Fathah. Makes AI animated films (Tamil and English), video edits, logo design and logo VFX, posters and social media content for clients across India and worldwide. All work is done online.
+
+- Location: Tamil Nadu, India (works remotely with clients anywhere)
+- Languages: Tamil, English
+- Contact: WhatsApp +91 93448 22012 · fafacreatives.in@gmail.com
+- Pricing: design packages from ₹4,999 per project; AI animation and video editing are quoted per project
+- Instagram: https://www.instagram.com/fathah_creates/ (work) · https://www.instagram.com/fafadesigns_/
+
+## Services
+
+- [AI animation](https://fafacreatives.in/work/#films): story-driven AI animated videos (kids' stories, Islamic stories, explainers, brand films), planned shot by shot with Google Flow and finished with editing, sound and Tamil captions.
+- [Video editing](https://fafacreatives.in/work/#films): news-explainer, YouTube and reel edits with motion graphics.
+- [Logo design and logo VFX](https://fafacreatives.in/work/#logos): logos such as Aalee Perfumes and SinaMed Naturals, and animated logo reveals such as Mei Porul.
+- [Posters and social media](https://fafacreatives.in/work/#posters): campaign and awareness posters with strong Tamil typography; runs Instagram content for brands like Aalee Perfumes.
+- [Poster automation](https://fafacreatives.in/work/poster-bot/): built a Telegram bot that turns a Quran verse number into a finished Tamil poster.
+
+## Pages
+
+- [Home](https://fafacreatives.in/): services, pricing, process, FAQ and contact
+- [Work](https://fafacreatives.in/work/): films, posters, logos, channels and the poster bot
+- [AI animation workflow case study](https://fafacreatives.in/work/ai-animation/): how a Tamil AI cartoon is made in Google Flow, including mistakes and fixes
+- [Quran Poster Bot case study](https://fafacreatives.in/work/poster-bot/): how the Telegram poster bot works
