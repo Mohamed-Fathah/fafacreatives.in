@@ -133,6 +133,38 @@ window.FAFA_LINKS = {
   /* ---------- Showreel: muted autoplay; "Play with sound" restarts it with sound ---------- */
   var reel = $('#showreel'), snd = $('#reelSound'), reelTracked = false;
   function reelStarted(how) { if (reelTracked) return; reelTracked = true; track('showreel_play', { method: how }); }
+  /* Load the silent showreel only after the page has loaded (small file on phones).
+     On slow data / data saver / low-memory phones it stays a still picture until "Play with sound" is tapped. */
+  var LITE = !!window.FC_LITE;
+  if (reel) {
+    var small = window.matchMedia('(max-width: 767px)').matches;
+    var mix = small ? reel.dataset.srcSm : reel.dataset.srcLg;
+    if (LITE || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (reel.parentNode && reel.parentNode.parentNode) reel.parentNode.parentNode.classList.add('is-lite');
+    } else if (mix) {
+      var startReel = function () { setTimeout(function () {
+        if (reel.getAttribute('src')) return;          // sound button already used
+        reel.src = mix; var p = reel.play(); if (p && p.catch) p.catch(function () {});
+      }, 200); };
+      if (document.readyState === 'complete') startReel(); else window.addEventListener('load', startReel);
+    }
+  }
+
+  /* Other videos (e.g. the Work banner): download and play only when scrolled near; pause when off screen */
+  var lazyVids = document.querySelectorAll('video[data-lazy-src]');
+  if (lazyVids.length && !LITE && 'IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.getAttribute('src')) v.src = v.dataset.lazySrc;
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) v.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    lazyVids.forEach(function (v) { vio.observe(v); });
+  }
+
   if (reel && snd) {
     snd.addEventListener('click', function () {
       // switch from the short silent preview to the full film, with sound
