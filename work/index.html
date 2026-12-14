@@ -19,6 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="work.css">
+<!-- Analytics: GA4 + Microsoft Clarity. IDs are set once, inside assets/analytics.js -->
+<script src="../assets/analytics.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -149,26 +151,26 @@
 <body>
 
 <!-- NAV -->
-<header class="nav" id="nav">
+<header class="nav" id="nav" data-wa-loc="nav">
   <div class="wrap">
     <a href="../" class="brand"><img src="../fafa-logo-white.png" alt=""><span>FAFA CREATIVES<small>WORK · AI STUDIO</small></span></a>
     <ul class="mainnav">
       <li><a href="../work/" class="on" aria-current="page">Work</a></li>
       <li><a href="../#services">Services</a></li>
       <li><a href="../#pricing">Pricing</a></li>
-      <li><a href="../#process">Process</a></li>
-      <li><a href="../#faq">FAQ</a></li>
+      <li><a href="#brand-packages">Brand design</a></li>
+      <li><a href="../#about">About</a></li>
       <li><a href="../#contact">Contact</a></li>
     </ul>
-    <a class="btn btn-sky" href="https://wa.me/919344822012?text=Hi%20Fathah%2C%20I%20saw%20your%20work%20page%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">Start a project</a>
+    <a class="btn btn-sky" href="https://wa.me/919344822012?text=Hi%20Fathah%2C%20I%20saw%20your%20work%20page%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">Get a quote</a>
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button>
   </div>
   <div class="mnav" id="mnav" hidden>
     <a href="../work/" class="on">Work</a>
     <a href="../#services">Services</a>
     <a href="../#pricing">Pricing</a>
-    <a href="../#process">Process</a>
-    <a href="../#faq">FAQ</a>
+    <a href="#brand-packages">Brand design packages</a>
+    <a href="../#about">About</a>
     <a href="../#contact">Contact</a>
   </div>
 </header>
@@ -513,6 +515,54 @@ No other changes. No text.</div>
   <div class="marq rev" id="m2"></div>
 </section>
 
+<!-- BRAND DESIGN PACKAGES (prices come from ../assets/pricing.js) -->
+<section class="sec bp" id="brand-packages" data-wa-loc="brand_packages">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="l rv"><span class="eyebrow">Brand design packages</span><h2 class="h2">Posters, posts <em>and brand systems.</em></h2></div>
+      <p class="lead rv" style="--d:.1s;max-width:44ch">For brands that need design, not video. Delivered in 5–10 working days with revisions included. Book on WhatsApp or pay on GPay.</p>
+    </div>
+    <div class="bp-grid" id="bpGrid"></div>
+    <noscript><p class="lead">Turn on JavaScript to see the packages, or <a href="https://wa.me/919344822012" style="color:var(--sky)">ask on WhatsApp</a>.</p></noscript>
+    <p class="bp-note">Need something custom? <a href="https://wa.me/919344822012?text=Hi%20FAFA%2C%20I%20need%20a%20custom%20design%20project." target="_blank" rel="noopener">Ask on WhatsApp →</a><br>Pay on GPay, PhonePe or Paytm to 93448 22012 · or book first on WhatsApp</p>
+  </div>
+</section>
+
+<!-- Booking & payment pop-up (GPay + WhatsApp) -->
+<div class="pm" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden data-wa-loc="brand_packages">
+  <div class="pm-box">
+    <div class="pm-top">
+      <div><h3 id="modal-title">Book a package</h3><p id="modal-subtitle">Pay on GPay or book on WhatsApp</p></div>
+      <button type="button" class="pm-x" id="pmClose" aria-label="Close">×</button>
+    </div>
+    <div id="pay-form">
+      <label class="pm-f"><span>Your name *</span><input id="pay-name" type="text" placeholder="Your name or brand" autocomplete="name"></label>
+      <label class="pm-f"><span>WhatsApp number *</span><input id="pay-phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"></label>
+      <label class="pm-f"><span>Project brief (optional)</span><textarea id="pay-brief" rows="2" placeholder="Tell me what you need..."></textarea></label>
+      <p class="pm-err" id="pay-error" hidden></p>
+      <button type="button" class="pm-btn wa" id="pmWa">Book on WhatsApp</button>
+      <p class="pm-or">— OR PAY NOW ON GPAY —</p>
+      <button type="button" class="pm-btn ghost" id="pmUpi">Pay now on GPay</button>
+      <p class="pm-small">Not sure yet? Book on WhatsApp first — we'll confirm the details before you pay. Refunds available within 24hrs if work hasn't started.</p>
+    </div>
+    <div id="pay-upi" hidden>
+      <div class="pm-sec">
+        <span class="pm-lbl">Pay on GPay / PhonePe / Paytm</span>
+        <div class="pm-amt" id="pay-amt"></div>
+        <p class="pm-txt">Send to this mobile number<br>Name: <b>Mohammed Fathah</b></p>
+        <div class="pm-id"><code id="pay-upi-id"></code><button type="button" class="pm-btn ghost pm-sm" id="pmCopy">Copy</button></div>
+        <p class="pm-txt">Open GPay → <b>Pay phone number</b> → enter the number → pay the amount above.</p>
+      </div>
+      <div class="pm-sec">
+        <span class="pm-lbl">After paying</span>
+        <p class="pm-txt">Send me your <b>payment screenshot</b> on WhatsApp — I'll confirm and get started.</p>
+        <button type="button" class="pm-btn wa" id="pmPaid">I've paid — send screenshot on WhatsApp</button>
+      </div>
+      <button type="button" class="pm-back" id="pmBack">← Back</button>
+    </div>
+  </div>
+</div>
+
 <!-- TESTIMONIALS: hidden until real client words arrive (fill Desktop\FAFA-Work\Testimonials.txt)
 <section class="sec" style="padding-top:clamp(40px,6vw,70px)">
   <div class="wrap">
@@ -525,7 +575,7 @@ No other changes. No text.</div>
 -->
 
 <!-- CTA -->
-<section class="cta">
+<section class="cta" data-wa-loc="contact">
   <div class="wrap">
     <span class="eyebrow rv">Your turn</span>
     <h2 class="h2 rv" style="--d:.08s">Have a story? <em>Let's make it a film.</em></h2>
@@ -540,7 +590,7 @@ No other changes. No text.</div>
   </div>
 </section>
 
-<footer class="foot">
+<footer class="foot" data-wa-loc="footer">
   <div class="wrap">
     <span>© <span id="yr">2026</span> FAFA CREATIVES · Mohamed Fathah</span>
     <nav><a href="../">Home</a><a href="https://www.instagram.com/fathah_creates/" target="_blank" rel="noopener">@fathah_creates</a><a href="https://www.instagram.com/fafadesigns_/" target="_blank" rel="noopener">@fafadesigns_</a><a href="https://www.behance.net/fathahdefurious" target="_blank" rel="noopener">Behance</a><a href="https://www.linkedin.com/in/mohamed-fathah-ba1678253/" target="_blank" rel="noopener">LinkedIn</a></nav>
@@ -549,6 +599,8 @@ No other changes. No text.</div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player"><span class="t" id="lbT"></span><button class="x" id="lbX" aria-label="Close">×</button><video id="lbV" controls playsinline></video></div>
 
+<script src="../assets/pricing.js"></script>
+<script src="packages.js"></script>
 <script src="work.js"></script>
 </body>
 </html>
