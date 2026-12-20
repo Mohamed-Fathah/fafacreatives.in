@@ -42,7 +42,7 @@
 
   /* ---- clicks: WhatsApp buttons and social links (one listener for the whole page) ---- */
   var SOCIAL = [
-    [/(^|\.)instagram\.com$/, 'instagram'],
+    [/(^|\.)(instagram\.com|ig\.me)$/, 'instagram'],
     [/(^|\.)(youtube\.com|youtu\.be)$/, 'youtube'],
     [/(^|\.)linkedin\.com$/, 'linkedin']
   ];

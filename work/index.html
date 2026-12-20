@@ -169,7 +169,7 @@
     <a href="../work/" class="on">Work</a>
     <a href="../#services">Services</a>
     <a href="../#pricing">Pricing</a>
-    <a href="#brand-packages">Brand design packages</a>
+    <a href="#brand-packages">Brand design</a>
     <a href="../#about">About</a>
     <a href="../#contact">Contact</a>
   </div>
@@ -515,53 +515,27 @@ No other changes. No text.</div>
   <div class="marq rev" id="m2"></div>
 </section>
 
-<!-- BRAND DESIGN PACKAGES (prices come from ../assets/pricing.js) -->
+<!-- BRAND DESIGN: no public prices — quotes by WhatsApp or Instagram DM -->
 <section class="sec bp" id="brand-packages" data-wa-loc="brand_packages">
   <div class="wrap">
     <div class="sec-head">
-      <div class="l rv"><span class="eyebrow">Brand design packages</span><h2 class="h2">Posters, posts <em>and brand systems.</em></h2></div>
-      <p class="lead rv" style="--d:.1s;max-width:44ch">For brands that need design, not video. Delivered in 5–10 working days with revisions included. Book on WhatsApp or pay on GPay.</p>
+      <div class="l rv"><span class="eyebrow">Brand design</span><h2 class="h2">Posters, posts <em>and brand systems.</em></h2></div>
+      <p class="lead rv" style="--d:.1s;max-width:44ch">For brands that need design, not video. Every project is quoted on its own — send me what you need and I'll reply with the price.</p>
     </div>
-    <div class="bp-grid" id="bpGrid"></div>
-    <noscript><p class="lead">Turn on JavaScript to see the packages, or <a href="https://wa.me/919344822012" style="color:var(--sky)">ask on WhatsApp</a>.</p></noscript>
-    <p class="bp-note">Need something custom? <a href="https://wa.me/919344822012?text=Hi%20FAFA%2C%20I%20need%20a%20custom%20design%20project." target="_blank" rel="noopener">Ask on WhatsApp →</a><br>Pay on GPay, PhonePe or Paytm to 93448 22012 · or book first on WhatsApp</p>
+    <div class="bp-grid">
+      <article class="bp-card rv"><span class="k">Social media</span><ul><li>Feed posts &amp; carousels</li><li>Story templates</li><li>A look that stays consistent</li></ul></article>
+      <article class="bp-card rv" style="--d:.06s"><span class="k">Posters &amp; print</span><ul><li>Campaign &amp; event posters</li><li>Catalogues &amp; labels</li><li>Strong Tamil typography</li></ul></article>
+      <article class="bp-card rv" style="--d:.12s"><span class="k">Brand identity</span><ul><li>Logo &amp; brand mark</li><li>Colours, fonts &amp; guidelines</li><li>Logo animation on request</li></ul></article>
+    </div>
+    <div class="bp-dm rv">
+      <p><b>DM for pricing.</b> Tell me what you need and when you need it.</p>
+      <div class="bp-dm-btns">
+        <a class="btn btn-wa" href="https://wa.me/919344822012?text=Hi%20FAFA%2C%20I%27d%20like%20the%20pricing%20details%20for%20a%20design%20project." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        <a class="btn btn-line" href="https://ig.me/m/fafacreates_" target="_blank" rel="noopener">DM on Instagram</a>
+      </div>
+    </div>
   </div>
 </section>
-
-<!-- Booking & payment pop-up (GPay + WhatsApp) -->
-<div class="pm" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden data-wa-loc="brand_packages">
-  <div class="pm-box">
-    <div class="pm-top">
-      <div><h3 id="modal-title">Book a package</h3><p id="modal-subtitle">Pay on GPay or book on WhatsApp</p></div>
-      <button type="button" class="pm-x" id="pmClose" aria-label="Close">×</button>
-    </div>
-    <div id="pay-form">
-      <label class="pm-f"><span>Your name *</span><input id="pay-name" type="text" placeholder="Your name or brand" autocomplete="name"></label>
-      <label class="pm-f"><span>WhatsApp number *</span><input id="pay-phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"></label>
-      <label class="pm-f"><span>Project brief (optional)</span><textarea id="pay-brief" rows="2" placeholder="Tell me what you need..."></textarea></label>
-      <p class="pm-err" id="pay-error" hidden></p>
-      <button type="button" class="pm-btn wa" id="pmWa">Book on WhatsApp</button>
-      <p class="pm-or">— OR PAY NOW ON GPAY —</p>
-      <button type="button" class="pm-btn ghost" id="pmUpi">Pay now on GPay</button>
-      <p class="pm-small">Not sure yet? Book on WhatsApp first — we'll confirm the details before you pay. Refunds available within 24hrs if work hasn't started.</p>
-    </div>
-    <div id="pay-upi" hidden>
-      <div class="pm-sec">
-        <span class="pm-lbl">Pay on GPay / PhonePe / Paytm</span>
-        <div class="pm-amt" id="pay-amt"></div>
-        <p class="pm-txt">Send to this mobile number<br>Name: <b>Mohammed Fathah</b></p>
-        <div class="pm-id"><code id="pay-upi-id"></code><button type="button" class="pm-btn ghost pm-sm" id="pmCopy">Copy</button></div>
-        <p class="pm-txt">Open GPay → <b>Pay phone number</b> → enter the number → pay the amount above.</p>
-      </div>
-      <div class="pm-sec">
-        <span class="pm-lbl">After paying</span>
-        <p class="pm-txt">Send me your <b>payment screenshot</b> on WhatsApp — I'll confirm and get started.</p>
-        <button type="button" class="pm-btn wa" id="pmPaid">I've paid — send screenshot on WhatsApp</button>
-      </div>
-      <button type="button" class="pm-back" id="pmBack">← Back</button>
-    </div>
-  </div>
-</div>
 
 <!-- TESTIMONIALS: hidden until real client words arrive (fill Desktop\FAFA-Work\Testimonials.txt)
 <section class="sec" style="padding-top:clamp(40px,6vw,70px)">
@@ -599,8 +573,6 @@ No other changes. No text.</div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player"><span class="t" id="lbT"></span><button class="x" id="lbX" aria-label="Close">×</button><video id="lbV" controls playsinline></video></div>
 
-<script src="../assets/pricing.js"></script>
-<script src="packages.js"></script>
 <script src="work.js"></script>
 </body>
 </html>

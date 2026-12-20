@@ -8,20 +8,19 @@
 - Instagram: https://www.instagram.com/fathah_creates/
 - Background: M.A. Journalism, University of Madras. Works with Claude, Google Flow, ElevenLabs and code-based animation.
 
-## Services and starting prices (₹)
+## Services
 
-- Starter Reel — 15–30 s AI-animated reel, 1 revision, 5 working days: from ₹4,999
-- Story Reel — 30–60 s story reel, script + voice + animation + captions, 2 revisions, 7 working days: from ₹9,999
-- Explainer — 60–90 s animated explainer (Vox / papercut style), research-backed script, 10 working days: from ₹14,999
-- Monthly 4 — 4 reels a month (up to 45 s each) with a content calendar: from ₹29,999 / month
-- Monthly 8 — 8 reels a month, calendar, priority delivery: from ₹49,999 / month
-- Every package includes Tamil script polish, AI voice-over, animation, Tamil captions and a 9:16 export.
+- Tamil AI story reels (15–60 s, 9:16)
+- Animated explainers (60–90 s, Vox / papercut style, research-backed script)
+- Monthly reel packages for brands and organisations (content calendar + weekly reels)
+- Brand design on request: posters, social posts, catalogues, labels, logos
+- Every project includes Tamil script polish, AI voice-over, animation, Tamil captions and a 9:16 export.
+- Pricing: quoted per project. Ask on WhatsApp (+91 93448 22012) or by Instagram DM (@fafacreates_). Prices are not published on the website.
 - Terms: 50% advance, watermarked preview, final files after full payment.
-- Brand design packages (posters, social posts, brand systems): from ₹4,999 per project; single designs from ₹1,500.
 
 ## Pages
 
-- [Home](https://fafacreatives.in/): work (case studies), services, pricing, how it works, about, FAQ and contact
-- [Work](https://fafacreatives.in/work/): films, posters, logos, channels, the poster bot and brand design packages
+- [Home](https://fafacreatives.in/): work (case studies), services, pricing on request, how it works, about, FAQ and contact
+- [Work](https://fafacreatives.in/work/): films, posters, logos, channels, the poster bot and brand design (pricing on request)
 - [AI animation workflow case study](https://fafacreatives.in/work/ai-animation/): how a 60-second Tamil AI cartoon is made in Google Flow
 - [Quran Poster Bot case study](https://fafacreatives.in/work/poster-bot/): a Telegram bot that turns a Quran verse number into a finished Tamil poster

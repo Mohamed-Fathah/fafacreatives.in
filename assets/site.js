@@ -1,4 +1,4 @@
-/* FAFA CREATIVES — home page: builds Work, Pricing and the quote form from the data files. */
+/* FAFA CREATIVES — home page: builds Work from assets/case-studies.js, runs the quote form and the showreel. */
 
 /* Links used across the site. Fill youtube when the channel URL is ready; it then appears in the footer. */
 window.FAFA_LINKS = {
@@ -10,8 +10,7 @@ window.FAFA_LINKS = {
 (function () {
   'use strict';
   var $ = function (s, el) { return (el || document).querySelector(s); };
-  var P = window.FAFA_PRICING || {}, CASES = window.FAFA_CASES || [], L = window.FAFA_LINKS;
-  var rs = window.fafaRupees || function (n) { return '₹' + n; };
+  var CASES = window.FAFA_CASES || [], L = window.FAFA_LINKS;
   var track = window.fafaTrack || function () {};
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var wa = function (text) { return 'https://wa.me/' + L.whatsapp + '?text=' + encodeURIComponent(text); };
@@ -74,47 +73,8 @@ window.FAFA_LINKS = {
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCase(); });
   }
 
-  /* ---------- Pricing ---------- */
-  var inc = $('#priceIncludes'); if (inc && P.includes) inc.textContent = P.includes;
-  var cards = $('#priceCards');
-  if (cards && P.packages) {
-    cards.innerHTML = P.packages.map(function (p) {
-      var msg = L.waText + ' — the ' + p.name + ' package (' + rs(p.price) + (p.unit ? ' ' + p.unit : '') + ').';
-      return '<article class="fc-price' + (p.featured ? ' on' : '') + '">' +
-        (p.featured ? '<span class="fc-pop">Most popular</span>' : '') +
-        '<h3>' + esc(p.name) + '</h3><p class="fc-price-b">' + esc(p.blurb || '') + '</p>' +
-        '<p class="fc-price-n"><small>' + esc(P.label || 'Starting at') + '</small>' + rs(p.price) + (p.unit ? '<span>' + esc(p.unit) + '</span>' : '') + '</p>' +
-        '<ul>' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
-        '<a class="fc-btn ' + (p.featured ? 'fc-btn-wa' : 'fc-btn-line') + '" href="' + wa(msg) + '" target="_blank" rel="noopener">Quote on WhatsApp</a>' +
-        '</article>';
-    }).join('');
-  }
-  var rows = $('#addonRows');
-  if (rows && P.addons) {
-    rows.innerHTML = P.addons.map(function (a) {
-      var val = a.text ? esc(a.text) : esc(a.prefix || '') + rs(a.price) + esc(a.suffix || '');
-      var name = a.link ? '<a href="' + esc(a.link) + '">' + esc(a.name) + '</a>' : esc(a.name);
-      return '<tr><td>' + name + '</td><td>' + val + '</td></tr>';
-    }).join('');
-  }
-  var terms = $('#termList');
-  if (terms && P.terms) terms.innerHTML = P.terms.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-  // "from ₹…" mentions elsewhere on the page
-  Array.prototype.forEach.call(document.querySelectorAll('[data-price]'), function (el) {
-    var p = (P.packages || []).filter(function (x) { return x.id === el.getAttribute('data-price'); })[0];
-    if (p) el.textContent = rs(p.price);
-  });
-
   /* ---------- Quote form → WhatsApp ---------- */
-  var form = $('#quoteForm'), sel = $('#quotePkg');
-  if (sel && P.packages) {
-    P.packages.forEach(function (p) {
-      var o = document.createElement('option');
-      o.value = p.name; o.textContent = p.name + ' — ' + rs(p.price) + (p.unit ? ' ' + p.unit : '');
-      sel.appendChild(o);
-    });
-    var o = document.createElement('option'); o.value = 'Brand design'; o.textContent = 'Brand design (posters, labels)'; sel.appendChild(o);
-  }
+  var form = $('#quoteForm');
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
