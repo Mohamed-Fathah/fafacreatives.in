@@ -141,6 +141,14 @@ window.FAFA_LINKS = {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) reel.pause();
   }
 
+  /* ---------- Floating WhatsApp button: hidden on phones while the hero buttons are on screen ---------- */
+  var heroCtas = $('.fc-hero-ctas');
+  if (heroCtas && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      document.body.classList.toggle('fc-hero-cta-on', es[es.length - 1].isIntersecting);
+    }).observe(heroCtas);
+  }
+
   /* ---------- Footer ---------- */
   var yt = $('#ytLink'); if (yt && L.youtube) { yt.href = L.youtube; yt.hidden = false; }
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
