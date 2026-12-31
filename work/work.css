@@ -1,7 +1,7 @@
 /* FAFA Work — shared styles for /work and case studies */
 :root{
   --bg:#050505; --bg2:#0b0c0b; --card:#0f110e; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
-  --text:#f4f4f2; --mute:rgba(244,244,242,.58); --dim:rgba(244,244,242,.36);
+  --text:#f4f4f2; --mute:rgba(244,244,242,.58); --dim:rgba(244,244,242,.52);
   --sky:#38BDF8; --sky2:#7dd3fc; --skyglow:rgba(56,189,248,.35); --warm:#ffb86b;
   --serif:"Newsreader",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   --r:22px; --pad:clamp(16px,4vw,56px); --max:1240px;
@@ -180,7 +180,7 @@ section{position:relative}
 .node{position:relative;padding:0 8px;text-align:left;cursor:default}
 .node .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line2);font:500 13px var(--mono);color:var(--mute);transition:all .4s;position:relative;z-index:1}
 .node.on .dot{border-color:var(--sky);color:#001018;background:var(--sky);box-shadow:0 0 0 6px rgba(56,189,248,.12),0 0 40px var(--skyglow)}
-.node h4{font-weight:500;font-size:14.5px;margin:18px 0 6px;letter-spacing:-.005em}
+.node h3{font-weight:500;font-size:14.5px;margin:18px 0 6px;letter-spacing:-.005em}
 .node p{font-size:12.5px;color:var(--dim);line-height:1.5;transition:color .4s}
 .node.on p{color:var(--mute)}
 @media (max-width:1000px){
@@ -188,7 +188,7 @@ section{position:relative}
   .rail::before{top:0;bottom:0;left:27px;right:auto;width:1px;height:auto}
   .rail .pulse{display:none}
   .node{display:grid;grid-template-columns:56px 1fr;column-gap:18px;align-items:center;padding:6px 0}
-  .node h4{margin:0}
+  .node h3{margin:0}
   .node p{grid-column:2}
 }
 /* storyboard segment demo */
@@ -224,11 +224,11 @@ section{position:relative}
 @keyframes blink{50%{opacity:.25}}
 .chan .num{position:absolute;bottom:14px;left:16px;z-index:2;font-family:var(--serif);font-size:44px;line-height:1;color:rgba(255,255,255,.9)}
 .chan .info{padding:18px 18px 20px}
-.chan h4{font-weight:500;font-size:16px}
+.chan h3{font-weight:500;font-size:16px;overflow-wrap:anywhere}
 .chan p{color:var(--mute);font-size:13px;margin-top:4px}
 .chan .meta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 @media (max-width:1000px){.chans{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.chans{grid-template-columns:1fr 1fr;gap:10px}.chan .info{padding:12px}.chan h4{font-size:14px}.chan .meta{display:none}}
+@media (max-width:520px){.chans{grid-template-columns:1fr 1fr;gap:10px}.chan .info{padding:12px}.chan h3{font-size:14px}.chan .meta{display:none}}
 
 /* ---------- TELEGRAM BOT ---------- */
 .bot .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
