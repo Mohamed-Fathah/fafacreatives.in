@@ -34,11 +34,15 @@
     });
     show(best);
   }
-  /* the small film at the top replays while it is on screen */
-  var art = document.getElementById('heroArt'), artSeen = true;
-  if (art && !still) {
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { artSeen = e[e.length - 1].isIntersecting; }).observe(art);
-    setInterval(function () { if (artSeen && !document.hidden) { art.classList.remove('on'); void art.offsetWidth; art.classList.add('on'); } }, 9000);
+  /* the film at the top plays while it is on screen; people can pause it */
+  var film = document.getElementById('heroArt'), pp = document.getElementById('heroPP'), held = still;
+  if (film && pp) {
+    var label = function () { pp.textContent = film.paused ? 'Play' : 'Pause'; };
+    var go = function () { var p = film.play(); if (p && p.catch) p.catch(label); };
+    film.addEventListener('play', label); film.addEventListener('pause', label);
+    pp.addEventListener('click', function () { held = !film.paused; if (held) film.pause(); else go(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { if (!held) go(); } else film.pause(); }, { threshold: .2 }).observe(film);
+    label();
   }
   var queued = false;
   function onScroll() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; pick(); }); }
