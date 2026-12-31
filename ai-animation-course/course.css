@@ -123,6 +123,18 @@
 .on .tracks i{animation:grow .7s .2s both}.on .tracks u{animation:run 6.5s .9s linear both}
 
 /* ---------- rest of the page ---------- */
+.co-unlock{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(26px,5vw,70px);align-items:center}
+.co-lock{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);min-height:470px;display:grid;place-items:center;text-align:center;background:#0b0f12}
+.co-lock>img{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);max-width:none;object-fit:cover;filter:blur(9px) brightness(.36)}
+.co-lock>div{position:relative;padding:34px 24px;max-width:380px}
+.co-lock svg{width:58px;height:58px;margin:0 auto 14px;display:block;color:#ffd27a}
+.co-lock .btn svg{width:20px;height:20px;margin:0;display:inline-block;color:inherit}
+.co-lock b{display:block;font:400 28px/1.15 var(--serif)}
+.co-lock p{margin:12px 0 22px;color:rgba(255,255,255,.88)}
+.co-get{list-style:none}
+.co-get li{padding:17px 0;border-top:1px solid var(--line)}
+.co-get b{display:block;font-weight:500;font-size:18px}
+.co-get span{display:block;color:rgba(244,244,242,.68);margin-top:4px;max-width:56ch}
 .co-learn{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .co-learn li{padding:18px 0 18px 32px;border-top:1px solid var(--line);position:relative;font-size:17px}
 .co-learn li::before{content:"✓";position:absolute;left:2px;color:#25D366;font-weight:700}
@@ -140,6 +152,7 @@
 .cta .h2{margin-bottom:18px}.cta .lead{margin:0 auto 28px}
 .co-note{margin:26px auto 0;max-width:56ch;font-size:13px;color:var(--dim)}
 @media (max-width:900px){
+  .co-unlock{grid-template-columns:1fr}
   .co-hero>.wrap{grid-template-columns:1fr}.co-art{width:min(78%,320px)}
   .co-cols{display:block}
   .co-stick{top:72px;z-index:5;max-width:none;margin:0 calc(var(--pad)*-1);width:auto;padding:4px var(--pad) 14px;background:var(--bg)}
