@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var GA_ID = 'G-TODO';
+  var GA_ID = 'G-KGT53NGRCT';
   var CLARITY_ID = 'TODO_CLARITY_ID';
 
   var gaOn = GA_ID && GA_ID.indexOf('TODO') === -1;
