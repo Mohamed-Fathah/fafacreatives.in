@@ -22,6 +22,7 @@
 
 - [Home](https://fafacreatives.in/): work (case studies), services, pricing on request, how it works, about, FAQ and contact
 - [Tamil AI story reels](https://fafacreatives.in/tamil-ai-story-reels/): real reels, what is included, how it works and common questions (pricing on request)
+- [AI animation course](https://fafacreatives.in/ai-animation-course/): learn the full workflow for AI animation videos, from script with Claude to the final edit (fee and dates on WhatsApp)
 - [Work](https://fafacreatives.in/work/): films, posters, logos, channels, the poster bot and brand design (pricing on request)
 - [AI animation workflow case study](https://fafacreatives.in/work/ai-animation/): how a 60-second Tamil AI cartoon is made in Google Flow
 - [Quran Poster Bot case study](https://fafacreatives.in/work/poster-bot/): a Telegram bot that turns a Quran verse number into a finished Tamil poster
